@@ -50,6 +50,7 @@ ESPHome-based ESP32 alarm controller replacement.
 
 ## Notes
 
+- See [docs/project-source-of-truth.md](docs/project-source-of-truth.md) for which files govern runtime behavior, electrical intent, physical layout, and conflict resolution.
 - `esphome/` holds the top-level ESPHome node configuration and its secrets file.
 - `hardware/alarm-panel/` holds the KiCad project and its project-local footprint and symbol libraries.
 - `tools/pcb/` holds scripts that generate, inspect, or update the KiCad design.
