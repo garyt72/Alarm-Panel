@@ -1,15 +1,28 @@
 esphome:
-  name: alarm-panel-oled
-  friendly_name: Alarm Panel (OLED)
+  name: alarm-panel-oled-pcb
+  friendly_name: Alarm Panel (OLED PCB)
   comment: "ideaspark ESP32 0.96in OLED — 10 zone alarm panel replacement"
   project:
-    name: "diy.alarm-panel-oled"
+    name: "diy.alarm-panel-oled-pcb"
     version: "1.0.0"
+  on_boot:
+    - priority: -100
+      then:
+        - delay: 10s
+        - if:
+            condition:
+              not:
+                ethernet.connected:
+            then:
+              - wifi.enable:
 
 esp32:
   board: esp32dev
   framework:
     type: arduino
+    advanced:
+      flash_chip: generic
+      sram1_as_iram: true
 
 # ==============================================================
 # NETWORK
@@ -28,31 +41,101 @@ ethernet:
   miso_pin: GPIO26
   cs_pin: GPIO27
   polling_interval: 10ms
+  clock_speed: 5MHz
+  on_connect:
+    then:
+      - delay: 5s
+      - if:
+          condition:
+            ethernet.connected:
+          then:
+            - wifi.disable:
+  on_disconnect:
+    then:
+      - wifi.enable:
 
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   domain: !secret wifi_domain
+  enable_on_boot: false
   ap:
-    ssid: "AlarmPanel-OLED-AP"
+    ssid: "AlarmPanel-OLED-PCB-AP"
     password: !secret ap_password
   reboot_timeout:
-    seconds: 30
+    seconds: 0
+  fast_connect:
+    enabled: true
+    storage: rtc
+  on_connect:
+      then: []
+  on_disconnect:
+      then: []
 
 captive_portal:
 
 logger:
   # level: INFO
   # baud_rate: 115200   # GPIO1 (TX) / GPIO3 (RX) reserved for serial
+  on_message:
+    level: DEBUG
+    then:
+      - lambda: |-
+          if (!id(sw_api_debug_display).state) return;
+          const char *display_message = nullptr;
+          if (strcmp(tag, "api.outgoing") == 0) {
+            if (strncmp(message, "Dialing ", 8) == 0) display_message = "HA: DIALING";
+            else if (strncmp(message, "Connect failed", 14) == 0) display_message = "HA: CONNECT FAIL";
+            else if (strncmp(message, "Connect timeout", 15) == 0) display_message = "HA: CONNECT TIMEOUT";
+          } else if (strcmp(tag, "api.connection") == 0) {
+            if (strstr(message, "unresponsive") != nullptr) display_message = "HA: API UNRESPONSIVE";
+          } else if (strcmp(tag, "api") == 0 && strstr(message, "No clients; rebooting") != nullptr) {
+            display_message = "HA: NO CLIENT REBOOT";
+          }
+          if (display_message != nullptr) {
+            id(api_debug_display_line_3) = id(api_debug_display_line_2);
+            id(api_debug_display_line_2) = display_message;
+          }
+
+globals:
+  - id: api_debug_display_line_2
+    type: std::string
+    restore_value: no
+    initial_value: '"HA: WAITING"'
+  - id: api_debug_display_line_3
+    type: std::string
+    restore_value: no
+    initial_value: '"HA: DEBUG READY"'
 
 api:
-  reboot_timeout: 30s  
+  id: api_id
+  reboot_timeout: 120s  
   encryption:
     key: !secret encryption_key
+  outgoing_connection:
+    delay: 10s
+  on_client_connected:
+    - logger.log:
+        format: "API client connected: %s at %s"
+        args: ["client_info.c_str()", "client_address.c_str()"]
+    - lambda: |-
+        if (id(sw_api_debug_display).state) {
+          id(api_debug_display_line_3) = id(api_debug_display_line_2);
+          id(api_debug_display_line_2) = "HA: API CONNECTED";
+        }
+  on_client_disconnected:
+    - logger.log:
+        format: "API client disconnected: %s at %s"
+        args: ["client_info.c_str()", "client_address.c_str()"]
+    - lambda: |-
+        if (id(sw_api_debug_display).state) {
+          id(api_debug_display_line_3) = id(api_debug_display_line_2);
+          id(api_debug_display_line_2) = "HA: API DISCONNECTED";
+        }
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:
 
 button:
   - platform: restart
@@ -162,7 +245,7 @@ display:
       // The row shows ETH on wired links and signal bars on Wi-Fi links.
       if (id(ethernet_net).is_connected()) {
         it.print(0, 0, id(font8), "ETH");
-        it.print(58, 0, id(font8), TextAlign::TOP_CENTER, id(eth_ip).state.c_str());
+        it.print(127, 0, id(font8), TextAlign::TOP_RIGHT, id(eth_ip).state.c_str());
       } else if (wifi::global_wifi_component->is_connected()) {
         it.print(0, 0, id(font_mdi), "\U000F05A9");  // mdi:wifi
         it.print(58, 0, id(font8), TextAlign::TOP_CENTER, id(wifi_ip).state.c_str());
@@ -180,38 +263,40 @@ display:
         it.print(70, 0, id(font8), TextAlign::TOP_CENTER, "Disconnected");
       }
 
-      // ── Row Labels ────────────────────────────────────────
-      it.print(0, 16, id(font8), "Open:");
-      it.print(0, 32, id(font8), "Clsd:");
+      if (id(sw_api_debug_display).state) {
+        it.print(0, 16, id(font8), id(api_debug_display_line_2).c_str());
+        it.print(0, 32, id(font8), id(api_debug_display_line_3).c_str());
+      } else {
+        // ── Row Labels ──────────────────────────────────────
+        it.print(0, 16, id(font8), "Open:");
+        it.print(0, 32, id(font8), "Clsd:");
 
-      // ── Zone Characters ───────────────────────────────────
-      // Each zone occupies a fixed x column. The label appears in the
-      // Open row (y=16) when the zone is triggered, or the Closed row
-      // (y=32) when normal. Zone 10 uses A to stay single-width.
-      // Disabled zones render nothing — their column stays blank.
-      const bool states[10] = {
-        id(zone_01).state, id(zone_02).state, id(zone_03).state,
-        id(zone_04).state, id(zone_05).state, id(zone_06).state,
-        id(zone_07).state, id(zone_08).state, id(zone_09).state,
-        id(zone_10).state
-      };
-      const bool enabled[10] = {
-        id(sw_zone_01).state, id(sw_zone_02).state, id(sw_zone_03).state,
-        id(sw_zone_04).state, id(sw_zone_05).state, id(sw_zone_06).state,
-        id(sw_zone_07).state, id(sw_zone_08).state, id(sw_zone_09).state,
-        id(sw_zone_10).state
-      };
-      const char* labels[10] = {
-        "1","2","3","4","5","6","7","8","9","A"
-      };
-      const int open_y = 16;
-      const int clsd_y = 32;
-      const int x0     = 37;
-      const int slot   =  7;
+        // ── Zone Characters ─────────────────────────────────
+        // Each zone occupies a fixed x column. Zone 10 uses A to stay single-width.
+        const bool states[10] = {
+          id(zone_01).state, id(zone_02).state, id(zone_03).state,
+          id(zone_04).state, id(zone_05).state, id(zone_06).state,
+          id(zone_07).state, id(zone_08).state, id(zone_09).state,
+          id(zone_10).state
+        };
+        const bool enabled[10] = {
+          id(sw_zone_01).state, id(sw_zone_02).state, id(sw_zone_03).state,
+          id(sw_zone_04).state, id(sw_zone_05).state, id(sw_zone_06).state,
+          id(sw_zone_07).state, id(sw_zone_08).state, id(sw_zone_09).state,
+          id(sw_zone_10).state
+        };
+        const char* labels[10] = {
+          "1","2","3","4","5","6","7","8","9","A"
+        };
+        const int open_y = 16;
+        const int clsd_y = 32;
+        const int x0     = 37;
+        const int slot   =  7;
 
-      for (int i = 0; i < 10; i++) {
-        if (enabled[i]) {
-          it.print(x0 + i * slot, states[i] ? open_y : clsd_y, id(font8), labels[i]);
+        for (int i = 0; i < 10; i++) {
+          if (enabled[i]) {
+            it.print(x0 + i * slot, states[i] ? open_y : clsd_y, id(font8), labels[i]);
+          }
         }
       }
 
@@ -230,6 +315,8 @@ display:
         default: state_str = "---";        break;
       }
       it.print(0, 48, id(font8), state_str);
+      it.print(127, 48, id(font8), TextAlign::TOP_RIGHT,
+               id(api_id).is_connected_with_state_subscription() ? "HA:ON" : "HA:OFF");
 
 # ==============================================================
 # OUTPUTS
@@ -333,6 +420,20 @@ switch:
     entity_category: config
     restore_mode: RESTORE_DEFAULT_ON
     icon: "mdi:shield-check-outline"
+  - platform: template
+    name: "API Debug Display"
+    id: sw_api_debug_display
+    optimistic: true
+    entity_category: config
+    restore_mode: RESTORE_DEFAULT_OFF
+    icon: "mdi:bug-outline"
+    on_turn_on:
+      then:
+        - lambda: |-
+            id(api_debug_display_line_2) = id(api_id).is_connected_with_state_subscription()
+                ? "HA: API CONNECTED"
+                : "HA: WAITING";
+            id(api_debug_display_line_3) = "HA: DEBUG READY";
 # ==============================================================
 # ZONE SENSORS  (10 zones — GPIO21/22 reserved for OLED I2C)
 # ==============================================================
@@ -350,10 +451,9 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO23
+      number: GPIO35
       mode:
         input: true
-        pullup: true
     name: "Zone 01"
     id: zone_01
     device_class: door
@@ -363,10 +463,9 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO19
+      number: GPIO34
       mode:
         input: true
-        pullup: true
     name: "Zone 02"
     id: zone_02
     device_class: window
@@ -376,10 +475,9 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO18
+      number: GPIO39
       mode:
         input: true
-        pullup: true
     name: "Zone 03"
     id: zone_03
     device_class: window
@@ -389,10 +487,9 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO17
+      number: GPIO36
       mode:
         input: true
-        pullup: true
     name: "Zone 04"
     id: zone_04
     device_class: door
@@ -402,7 +499,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO16
+      number: GPIO04
       mode:
         input: true
         pullup: true
@@ -415,7 +512,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO04
+      number: GPIO16
       mode:
         input: true
         pullup: true
@@ -428,9 +525,10 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO35
+      number: GPIO17
       mode:
         input: true
+        pullup: true
     name: "Zone 07"
     id: zone_07
     device_class: window
@@ -440,9 +538,10 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO34
+      number: GPIO18
       mode:
         input: true
+        pullup: true
     name: "Zone 08"
     id: zone_08
     device_class: window
@@ -452,9 +551,10 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO39
+      number: GPIO19
       mode:
         input: true
+        pullup: true
     name: "Zone 09"
     id: zone_09
     device_class: motion
@@ -464,9 +564,10 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO36
+      number: GPIO23
       mode:
         input: true
+        pullup: true
     name: "Zone 10"
     id: zone_10
     device_class: motion
@@ -518,7 +619,21 @@ binary_sensor:
     id: zone_10_alarm
     internal: true
     lambda: return id(sw_zone_10).state && id(zone_10).state;
-  # Panel connectivity indicator
+
+  - platform: template
+    name: "Ethernet Connected"
+    id: ethernet_connected
+    entity_category: diagnostic
+    device_class: connectivity
+    lambda: return id(ethernet_net).is_connected();
+  - platform: template
+    name: "WiFi Connected"
+    id: wifi_connected
+    entity_category: diagnostic
+    device_class: connectivity
+    lambda: return wifi::global_wifi_component != nullptr && wifi::global_wifi_component->is_connected();
+
+  # Native API connectivity indicator
   - platform: status
     name: "Panel Online"
 
@@ -543,16 +658,16 @@ alarm_control_panel:
     name: "Alarm"
     id: alarm_panel
     codes:
-      - !secret alarm_code_1
-      - !secret alarm_code_2
-      - !secret alarm_code_3
-      - !secret alarm_code_4
-      - !secret alarm_code_5
-      - !secret alarm_code_6
-      - !secret alarm_code_7
-      - !secret alarm_code_8
-      - !secret alarm_code_9
-      - !secret alarm_code_10
+      - !secret alarm_code_gary
+      - !secret alarm_code_jordyn
+      - !secret alarm_code_brandon
+      - !secret alarm_code_chelsye
+      - !secret alarm_code_kyle
+      # - !secret alarm_code_6
+      # - !secret alarm_code_7
+      # - !secret alarm_code_8
+      # - !secret alarm_code_9
+      # - !secret alarm_code_10
     requires_code_to_arm: true
     arming_away_time: 30s
     arming_home_time: 0s
@@ -619,6 +734,7 @@ sensor:
     update_interval: 5s
   - platform: template
     name: "WiFi Signal"
+    entity_category: diagnostic
     unit_of_measurement: dBm
     device_class: signal_strength
     state_class: measurement
@@ -637,11 +753,28 @@ time:
 text_sensor:
   - platform: ethernet_info
     ip_address:
-      name: "Ethernet IP Address"
-      id: eth_ip
+      id: eth_ip_raw
+      internal: true
   - platform: wifi_info
     ip_address:
-      name: "WiFi IP Address"
-      id: wifi_ip
+      id: wifi_ip_raw
+      internal: true
     ssid:
       name: "WiFi SSID"
+
+  - platform: template
+    name: "Ethernet IP Address"
+    id: eth_ip
+    entity_category: diagnostic
+    update_interval: 2s
+    lambda: |-
+      if (!id(ethernet_net).is_connected()) return {"Disconnected"};
+      return {id(eth_ip_raw).state};
+  - platform: template
+    name: "WiFi IP Address"
+    id: wifi_ip
+    entity_category: diagnostic
+    update_interval: 2s
+    lambda: |-
+      if (wifi::global_wifi_component == nullptr || !wifi::global_wifi_component->is_connected()) return {"Disconnected"};
+      return {id(wifi_ip_raw).state};
