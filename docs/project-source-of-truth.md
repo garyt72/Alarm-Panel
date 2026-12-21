@@ -4,19 +4,20 @@ Use the files below according to the question being answered. No single file des
 
 ## Runtime Firmware
 
-- `esphome/alarm-panel-oled.yaml` is authoritative for the configuration ESPHome builds: board and framework selection, GPIO-to-entity mapping, component settings, automations, and network behavior.
+- `esphome/alarm-panel-oled.yaml` is authoritative for prototype firmware behavior and its GPIO-to-entity mapping.
+- `esphome/alarm-panel-v2.yaml` is the separate hardware V2 development entry point. Its initial contents are copied from the prototype; inherited hardware-dependent settings are unverified and must be reconciled against the V2 schematic before deployment.
 - Follow included packages and substitutions when the configuration uses them. Keep secrets as `!secret` references; secret values are not design documentation and must not be exposed.
 
 ## Electrical Design and Physical Board
 
-- `hardware/alarm-panel/Alarm Panel.kicad_sch` is the current schematic design intent, including symbols, pin numbers, and named nets.
-- `hardware/alarm-panel/Alarm Panel.kicad_pcb` is authoritative for the saved board's footprints, pad assignments, copper, placement, and outline. Check it alongside the schematic when tracing a physical connection; do not assume the schematic and board are synchronized.
-- `hardware/alarm-panel/Alarm Panel.kicad_pro` and the project-local footprint and symbol libraries define project settings and library content. Verify the exact component and module revision before applying datasheet limits or mechanical dimensions.
+- `hardware/alarm-panel/` is the preserved THT/development-board prototype. Its `Alarm Panel.kicad_sch` and `Alarm Panel.kicad_pcb` describe that prototype; check both when tracing a connection and do not assume they are synchronized.
+- `hardware/alarm-panel-v2/` is a separate work area whose initial KiCad files were copied from the prototype as a migration seed. They are not authoritative for a redesigned or validated v2 circuit until the v2 revisions are deliberately updated and reviewed.
+- Each project has its own KiCad project settings and local libraries. Verify the exact component and module revision before applying datasheet limits or mechanical dimensions. Keep project library paths relative where possible; see the v2 project's README for its local dependency handling.
 - For a prototype's as-built behavior, use measurements and observations for that exact board revision. If those conflict with the KiCad design, report the discrepancy and identify which artifact needs reconciliation; do not silently substitute one for the other.
 
 ## Supporting References
 
-- `docs/pcb/` contains design briefs, pinout summaries, checklists, mockups, and reference images. These explain intent and constraints but may lag behind the saved firmware or KiCad files. Cross-check pin maps and implementation details against the relevant live source.
+- `docs/pcb/` contains prototype design briefs, pinout summaries, checklists, mockups, and reference images. `docs/hardware-v2/` contains v2 preparation and revision workflow records. These documents explain intent and process but do not supersede the relevant live firmware or KiCad revision.
 - `tools/pcb/` contains scripts that generate or modify design files. A script is not the authority for the current design state; inspect its effects and the saved outputs before running it.
 - `README.md` describes repository organization and setup, not detailed electrical connectivity or current runtime behavior.
 
@@ -25,4 +26,4 @@ Use the files below according to the question being answered. No single file des
 1. Establish whether the question concerns firmware behavior, schematic intent, saved PCB implementation, or measured hardware.
 2. Read the corresponding current source file and its directly related artifact. For connectivity questions, compare the schematic, board pad nets, and firmware mapping.
 3. If current sources disagree, state the conflict with the relevant files and avoid claiming the design is verified until it is reconciled. Use exact part datasheets for component ratings and user-confirmed measurements for the specific prototype's as-built facts.
-4. After an approved change, update dependent summaries in `docs/pcb/` so they do not continue to describe the old state.
+4. After an approved prototype change, update dependent summaries in `docs/pcb/`. For v2 changes, update the corresponding `docs/hardware-v2/` revision and validation records.

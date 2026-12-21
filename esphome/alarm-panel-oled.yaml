@@ -41,7 +41,7 @@ ethernet:
   miso_pin: GPIO26
   cs_pin: GPIO27
   polling_interval: 10ms
-  clock_speed: 5MHz
+  clock_speed: 10MHz
   on_connect:
     then:
       - delay: 5s

@@ -7,16 +7,24 @@ ESPHome-based ESP32 alarm controller replacement.
 ```
 .
 |-- hardware/
-|   `-- alarm-panel/
-|       |-- Alarm Panel.kicad_pro
-|       |-- fp-lib-table
-|       |-- sym-lib-table
-|       |-- Alarm Panel.kicad_sch
-|       |-- Alarm Panel.kicad_pcb
-|       |-- footprints/
-|       |   |-- AlarmPanel_THT.pretty/
-|       |   `-- README.md
-|       `-- symbols/
+|   |-- alarm-panel/
+|   |   |-- Alarm Panel.kicad_pro
+|   |   |-- fp-lib-table
+|   |   |-- sym-lib-table
+|   |   |-- Alarm Panel.kicad_sch
+|   |   |-- Alarm Panel.kicad_pcb
+|   |   |-- footprints/
+|   |   |   |-- AlarmPanel_THT.pretty/
+|   |   |   `-- README.md
+|   |   `-- symbols/
+|   |-- alarm-panel-v2/
+|   |   |-- Alarm Panel.kicad_pro
+|   |   |-- Alarm Panel.kicad_sch
+|   |   |-- Alarm Panel.kicad_pcb
+|   |   |-- footprints/
+|   |   |-- symbols/
+|   |   |-- 3d-models/
+|   |   `-- releases/
 |   `-- enclosure/
 |       `-- 3d-printing/
 |           `-- legacy/
@@ -25,6 +33,10 @@ ESPHome-based ESP32 alarm controller replacement.
 |       |-- project_paths.py
 |       `-- *.py
 |-- docs/
+|   |-- hardware-v2/
+|   |   |-- README.md
+|   |   |-- pin-mapping.md
+|   |   `-- workflow-checklist.md
 |   `-- pcb/
 |       |-- images/
 |       |-- pinout-and-ethernet.md
@@ -33,7 +45,8 @@ ESPHome-based ESP32 alarm controller replacement.
 |       |-- pcb-schematic-block-plan.md
 |       `-- pcb-top-down-mockup.md
 |-- esphome/
-|   |-- alarm-panel-oled.yaml
+|   |-- alarm-panel-oled.yaml       # prototype firmware
+|   |-- alarm-panel-v2.yaml         # hardware V2 development firmware
 |   `-- secrets.yaml
 `-- .gitignore
 ```
@@ -41,18 +54,22 @@ ESPHome-based ESP32 alarm controller replacement.
 ## Getting Started
 
 1. The tracked [esphome/secrets.yaml](esphome/secrets.yaml) contains placeholder values; replace them locally before connecting the device to real networks or users.
-2. Adjust [esphome/alarm-panel-oled.yaml](esphome/alarm-panel-oled.yaml) for your node name and device-specific components.
-3. Compile or upload with ESPHome, for example:
+2. The prototype configuration is [esphome/alarm-panel-oled.yaml](esphome/alarm-panel-oled.yaml); hardware V2 has a separate development configuration at [esphome/alarm-panel-v2.yaml](esphome/alarm-panel-v2.yaml).
+3. Compile or upload the prototype with ESPHome, for example:
 
 	```bash
 	esphome run esphome/alarm-panel-oled.yaml
 	```
+   The V2 configuration is an independent copy with distinct development metadata. Its inherited GPIO and peripheral assignments are unverified for V2; review them against the V2 schematic before compiling for deployment or flashing hardware.
 
 ## Notes
 
 - See [docs/project-source-of-truth.md](docs/project-source-of-truth.md) for which files govern runtime behavior, electrical intent, physical layout, and conflict resolution.
-- `esphome/` holds the top-level ESPHome node configuration and its secrets file.
+- `esphome/` holds separate prototype and hardware V2 ESPHome configurations plus shared secrets references. The V2 config currently contains inherited prototype behavior and unverified hardware mappings.
+- `esphome/README.md` documents the local ESPHome validation environment and the command for checking both configurations.
 - `hardware/alarm-panel/` holds the KiCad project and its project-local footprint and symbol libraries.
+- `hardware/alarm-panel-v2/` is a separate KiCad work area seeded from the preserved prototype. Its initial design files are inherited references, not a completed or validated v2 design.
+- `docs/hardware-v2/` records revision boundaries, pin-mapping status, and the review/release workflow. Keep prototype notes under `docs/pcb/`.
 - `tools/pcb/` holds scripts that generate, inspect, or update the KiCad design.
 - `docs/pcb/` holds hardware notes, pin maps, validation checklists, and reference images.
 - `hardware/enclosure/3d-printing/` holds printable enclosure models; historical versions are kept under `legacy/`.
@@ -61,7 +78,7 @@ ESPHome-based ESP32 alarm controller replacement.
 
 ## Hardware Notes
 
-The current config is based on the ideaspark ESP32 0.96in OLED board used for the alarm-panel-oled device. It uses an SSD1306 128x64 OLED on I2C GPIO21/GPIO22 and keeps the alarm-zone inputs and outputs mapped around that layout.
+The prototype config is based on the ideaspark ESP32 0.96in OLED board used for the alarm-panel-oled device. It uses an SSD1306 128x64 OLED on I2C GPIO21/GPIO22 and keeps the alarm-zone inputs and outputs mapped around that layout. The independent V2 config currently inherits those prototype assignments; none are confirmed for V2.
 
 If you add the W5500 Ethernet module, the four relocated zone inputs must use external pull-up resistors to 3.3V because GPIO34, GPIO35, GPIO36, and GPIO39 do not provide internal pull-ups. A 10 kΩ resistor is the normal starting point, with 4.7 kΩ recommended for longer or noisier runs.
 
@@ -77,4 +94,6 @@ For the current outstanding design, routing, validation, and JLCPCB release item
 
 Open [hardware/alarm-panel/Alarm Panel.kicad_pro](hardware/alarm-panel/Alarm%20Panel.kicad_pro) in KiCad to load the schematic, board, and project-local footprint library together. The schematic is at [hardware/alarm-panel/Alarm Panel.kicad_sch](hardware/alarm-panel/Alarm%20Panel.kicad_sch).
 
-The current board is [hardware/alarm-panel/Alarm Panel.kicad_pcb](hardware/alarm-panel/Alarm%20Panel.kicad_pcb); use [tools/pcb/resize_board_for_rj45_notch.py](tools/pcb/resize_board_for_rj45_notch.py) to adjust its outline while preserving manual placements. It contains the 110 x 80 mm outline, mounting holes, RJ45 notch, connector row, ESP32/W5500 footprints, and preliminary routing. The high-current 12V/siren tracks are sized to 1.1 mm using the documented 1 oz copper and 10°C rise assumptions. The replacement case will be designed around the finalized PCB; see [docs/pcb/pcb-completion-checklist.md](docs/pcb/pcb-completion-checklist.md) for remaining electrical, ground-pour, and manufacturing checks.
+The prototype board is [hardware/alarm-panel/Alarm Panel.kicad_pcb](hardware/alarm-panel/Alarm%20Panel.kicad_pcb); use [tools/pcb/resize_board_for_rj45_notch.py](tools/pcb/resize_board_for_rj45_notch.py) to adjust its outline while preserving manual placements. It contains the 110 x 80 mm outline, mounting holes, RJ45 notch, connector row, ESP32/W5500 footprints, and preliminary routing. The high-current 12V/siren tracks are sized to 1.1 mm using the documented 1 oz copper and 10°C rise assumptions. The replacement case will be designed around the finalized prototype PCB; see [docs/pcb/pcb-completion-checklist.md](docs/pcb/pcb-completion-checklist.md) for remaining prototype electrical and manufacturing checks.
+
+The hardware-v2 project is a separate, unmodified seed copied from the prototype baseline. It does not represent a new electrical design. See [docs/hardware-v2/README.md](docs/hardware-v2/README.md) before opening or modifying that project.

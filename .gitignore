@@ -15,5 +15,6 @@ __pycache__/
 *.kicad_pro-bak
 *.lck
 /hardware/alarm-panel/*.net
+/hardware/alarm-panel-v2/*.net
 *-drc.rpt
 *-erc.rpt
