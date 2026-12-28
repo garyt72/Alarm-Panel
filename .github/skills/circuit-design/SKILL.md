@@ -4,7 +4,7 @@ description: "Use when creating or reviewing alarm-panel schematics, circuit blo
 ---
 # Circuit Design
 
-Use this workflow for electrical intent and part selection. Check the [V2 status record](../../../docs/hardware-v2/README.md) before treating a copied project artifact as a design decision.
+Use this workflow for electrical intent and part selection. Check the [V2 status record](../../../hardware/alarm-panel-v2/docs/README.md) before treating a copied project artifact as a design decision.
 
 1. Identify the target revision and review its live schematic, related PCB, project-local symbols/footprints, and the relevant project notes. Use [the source-of-truth guide](../../../docs/project-source-of-truth.md) to resolve artifact roles.
 2. Separate confirmed requirements from proposals and unknowns. Establish exact topology, components, electrical interfaces, rails, limits, and pin assignments from reviewed design evidence rather than inheriting them from V1.
@@ -15,7 +15,7 @@ Use this workflow for electrical intent and part selection. Check the [V2 status
 
 ## Project references
 
-- V1 schematic and board: `hardware/alarm-panel/Alarm Panel.kicad_sch` and `hardware/alarm-panel/Alarm Panel.kicad_pcb`.
-- V2 seed and status: `hardware/alarm-panel-v2/` and [the V2 preparation record](../../../docs/hardware-v2/README.md).
-- V1 constraints and circuit context: `docs/pcb/pcb-design-brief.md` and `docs/pcb/pcb-completion-checklist.md`. Treat their THT/module details, 1 oz copper assumption, 10 °C trace-rise target, and JLCPCB baseline as V1 context unless separately approved for V2.
+- V1 schematic and board: `hardware/alarm-panel-v1/KiCAD/Alarm Panel.kicad_sch` and `hardware/alarm-panel-v1/KiCAD/Alarm Panel.kicad_pcb`.
+- V2 seed and status: `hardware/alarm-panel-v2/KiCAD/` and [the V2 preparation record](../../../hardware/alarm-panel-v2/docs/README.md).
+- V1 constraints and circuit context: `hardware/alarm-panel-v1/docs/pcb-design-brief.md` and `hardware/alarm-panel-v1/docs/pcb-completion-checklist.md`. Treat their THT/module details, 1 oz copper assumption, 10 °C trace-rise target, and JLCPCB baseline as V1 context unless separately approved for V2.
 - For field wiring, consider filtering, biasing, ESD and grounding in context; do not prescribe values without electrical and physical evidence.

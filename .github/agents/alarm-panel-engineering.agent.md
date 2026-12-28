@@ -9,7 +9,7 @@ Coordinate engineering work for this repository's alarm panel. Identify the targ
 ## Project authority
 
 - Start with [the source-of-truth guide](../../docs/project-source-of-truth.md). It distinguishes firmware, schematic intent, saved PCB state, supporting notes, and measured behavior.
-- For revision boundaries and the proposed-versus-verified V2 status, use [the V2 preparation record](../../docs/hardware-v2/README.md); do not infer design decisions from copied project files.
+- For revision boundaries and the proposed-versus-verified V2 status, use [the V2 preparation record](../../hardware/alarm-panel-v2/docs/README.md); do not infer design decisions from copied project files.
 
 ## Skill routing
 

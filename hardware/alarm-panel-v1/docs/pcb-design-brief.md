@@ -3,14 +3,14 @@
 This document translates the current perfboard prototype into a production PCB plan.
 It is based on:
 
-- [esphome/alarm-panel-oled.yaml](../../esphome/alarm-panel-oled.yaml)
+- [esphome/alarm-panel-oled.yaml](../../../esphome/alarm-panel-oled.yaml)
 - photos in [images/](images/)
 
 It captures what is already known, what is inferred, and what still needs confirmation before final manufacturing output (Gerbers, drill files, pick-and-place, and BOM).
 
 ## Known Mechanical Constraints
 
-The existing [Alarm Panel OLED case.stl](../../hardware/enclosure/3d-printing/legacy/Alarm%20Panel%20OLED%20case.stl) and [enclosure drawing](../../hardware/enclosure/3d-printing/legacy/Drawing.png) are historical references only; the enclosure will be redesigned around the finalized PCB.
+The existing [Alarm Panel OLED case.stl](../enclosure/3d-printing/legacy/Alarm%20Panel%20OLED%20case.stl) and [enclosure drawing](../enclosure/3d-printing/legacy/Drawing.png) are historical references only; the enclosure will be redesigned around the finalized PCB.
 
 Confirmed PCB target:
 
@@ -41,7 +41,7 @@ Create a manufacturable alarm panel controller PCB that:
 
 ## Known Inputs From Current Firmware
 
-Active GPIO map from [esphome/alarm-panel-oled.yaml](../../esphome/alarm-panel-oled.yaml):
+Active GPIO map from [esphome/alarm-panel-oled.yaml](../../../esphome/alarm-panel-oled.yaml):
 
 - W5500 SPI:
   - SCLK: GPIO13

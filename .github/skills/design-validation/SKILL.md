@@ -18,12 +18,12 @@ Choose checks from the change and target revision; do not claim a check that was
 
 - A clean ERC/DRC does not establish correct electrical operation, firmware compatibility, safe thermal performance, or manufacturability by itself.
 - A placement-only board cannot be described as routed or electrically verified.
-- V1 reports and fabrication outputs do not validate V2; see the [V2 status record](../../../docs/hardware-v2/README.md).
+- V1 reports and fabrication outputs do not validate V2; see the [V2 status record](../../../hardware/alarm-panel-v2/docs/README.md).
 - The V1 checklist contains project-specific starting assumptions. Confirm current design and manufacturer data before treating any as a release criterion.
 
 ## Project references
 
-- [Revision checklist](../../../docs/hardware-v2/workflow-checklist.md)
+- [Revision checklist](../../../hardware/alarm-panel-v2/docs/workflow-checklist.md)
 - [Release evidence structure](../../../hardware/alarm-panel-v2/releases/README.md)
-- [V1 PCB checklist](../../../docs/pcb/pcb-completion-checklist.md)
+- [V1 PCB checklist](../../../hardware/alarm-panel-v1/docs/pcb-completion-checklist.md)
 - [ESPHome firmware workflow](../esphome-firmware/SKILL.md)
