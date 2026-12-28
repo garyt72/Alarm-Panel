@@ -4,7 +4,7 @@ description: "Use when editing or reviewing this alarm panel's KiCad schematic, 
 ---
 # KiCad PCB Design
 
-1. Confirm whether the target is `hardware/alarm-panel/` (preserved prototype) or `hardware/alarm-panel-v2/`. Check the [V2 status record](../../../docs/hardware-v2/README.md), read the current saved project, and inspect Git status before modifying it.
+1. Confirm whether the target is `hardware/alarm-panel-v1/KiCAD/` (preserved prototype) or `hardware/alarm-panel-v2/KiCAD/`. Check the [V2 status record](../../../hardware/alarm-panel-v2/docs/README.md), read the current saved project, and inspect Git status before modifying it.
 2. Inspect only the relevant schematic, PCB geometry, project settings, libraries, and references. The saved design takes precedence over old tool output and scripts; preserve user-edited placement, routing, labels, connector order, and orientation unless asked otherwise.
 3. If a desired placement or clearance is uncertain, ask for a rough user placement before extensive iteration and explain the required space and reason.
 4. Before changing connectivity or footprints, cross-check schematic symbol pin numbers, footprint pad numbers, board nets, and the affected netlist. Check the exact component/module mechanical drawing and datasheet. Do not infer missing dimensions or pinouts.
@@ -17,7 +17,7 @@ description: "Use when editing or reviewing this alarm panel's KiCad schematic, 
 ## Project references
 
 - [Project source authority](../../../docs/project-source-of-truth.md)
-- V1 KiCad project and local libraries: `hardware/alarm-panel/`
-- V1 constraints: `docs/pcb/`
+- V1 KiCad project and local libraries: `hardware/alarm-panel-v1/KiCAD/`
+-- V1 constraints: `hardware/alarm-panel-v1/docs/`
 - V2 project status and dependencies: `hardware/alarm-panel-v2/README.md`
-- V2 review and release checklist: `docs/hardware-v2/workflow-checklist.md`
+-- V2 review and release checklist: `hardware/alarm-panel-v2/docs/workflow-checklist.md`

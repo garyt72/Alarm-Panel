@@ -2,8 +2,9 @@
 
 ## Revision boundaries
 
-- `hardware/alarm-panel/` is the preserved THT/development-board prototype.
-- `hardware/alarm-panel-v2/` is a separate work area seeded from the committed prototype baseline. Its schematic, PCB, and project settings are copied prototype files; its library tables were adjusted for project-local dependencies. It is not a redesigned, reviewed, or manufacturable v2.
+- `hardware/alarm-panel-v1/KiCAD/` is the preserved THT/development-board prototype.
+- `hardware/alarm-panel-v2/KiCAD/` is a separate work area seeded from the committed prototype baseline. Its schematic, PCB, and project settings are copied prototype files; its library tables were adjusted for project-local dependencies. It is not a redesigned, reviewed, or manufacturable v2.
+- `hardware/alarm-panel-v2/enclosure/` is currently copied from V1 as a placeholder only. It has not been checked against a V2 board or mechanical requirements.
 - `v1.0-prototype` identifies the exact committed prototype baseline. Continue development on `hardware/v2-smt`; do not rewrite history or retag an existing release.
 
 ## Proposed architecture and current status
@@ -22,8 +23,8 @@ The repository supports an ESP32 alarm panel and documents a W5500 Ethernet modu
 
 ## Firmware and pin mapping
 
-The prototype firmware is `esphome/alarm-panel-oled.yaml`; prototype pinout notes are in `docs/pcb/pinout-and-ethernet.md`. Those files describe the existing prototype only. The V2 entry point is `esphome/alarm-panel-v2.yaml`, but its inherited pin mapping remains unassigned for V2 until captured and reviewed against the V2 schematic. Track it in [pin-mapping.md](./pin-mapping.md); do not infer assignments from the copied seed.
+The prototype firmware is `esphome/alarm-panel-oled.yaml`; prototype pinout notes are in `../../alarm-panel-v1/docs/pinout-and-ethernet.md`. Those files describe the existing prototype only. The V2 entry point is `esphome/alarm-panel-v2.yaml`, but its inherited pin mapping remains unassigned for V2 until captured and reviewed against the V2 schematic. Track it in [pin-mapping.md](./pin-mapping.md); do not infer assignments from the copied seed.
 
 ## Review and release
 
-Use [workflow-checklist.md](./workflow-checklist.md) for schematic review, ERC, PCB DRC, BOM, fabrication, assembly, and bring-up for each revision. Retain the associated evidence in `hardware/alarm-panel-v2/releases/<revision>/` following that folder's [README](../../hardware/alarm-panel-v2/releases/README.md).
+Use [workflow-checklist.md](./workflow-checklist.md) for schematic review, ERC, PCB DRC, BOM, fabrication, assembly, and bring-up for each revision. Retain the associated evidence in `hardware/alarm-panel-v2/releases/<revision>/` following that folder's [README](../releases/README.md).
