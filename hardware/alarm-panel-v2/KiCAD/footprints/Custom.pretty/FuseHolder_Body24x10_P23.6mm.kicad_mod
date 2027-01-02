@@ -51,7 +51,7 @@
 	)
 	(property ki_fp_filters "*Fuse*")
 	(sheetname "/")
-	(sheetfile "Alarm Panel.kicad_sch")
+	(sheetfile "Alarm Panel V2.kicad_sch")
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line

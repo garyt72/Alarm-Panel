@@ -21,9 +21,9 @@ ESPHome-based ESP32 alarm controller replacement.
 |   |       `-- 3d-printing/
 |   |-- alarm-panel-v2/
 |   |   |-- KiCAD/
-|   |   |   |-- Alarm Panel.kicad_pro
-|   |   |   |-- Alarm Panel.kicad_sch
-|   |   |   |-- Alarm Panel.kicad_pcb
+|   |   |   |-- Alarm Panel V2.kicad_pro
+|   |   |   |-- Alarm Panel V2.kicad_sch
+|   |   |   |-- Alarm Panel V2.kicad_pcb
 |   |   |   |-- footprints/
 |   |   |   |-- symbols/
 |   |   |   `-- 3d-models/

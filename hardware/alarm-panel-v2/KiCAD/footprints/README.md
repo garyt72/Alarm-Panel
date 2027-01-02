@@ -25,7 +25,7 @@ Both footprints are:
 - Terminal-block pads use 1.0 mm drills to provide insertion clearance for those pins
 - Offset 0.55 mm from the body center so pin centers sit 3.75 mm from the defined front edge
 
-The adjacent `fp-lib-table` loads this library automatically when opening `Alarm Panel.kicad_pro`. The schematic references the custom names with the `AlarmPanel_THT:` prefix. The footprints define the front as the row's outboard-facing edge; the installed footprints should be oriented with that edge facing the PCB bottom.
+The adjacent `fp-lib-table` loads this library automatically when opening `Alarm Panel V2.kicad_pro`. The schematic references the custom names with the `AlarmPanel_THT:` prefix. The footprints define the front as the row's outboard-facing edge; the installed footprints should be oriented with that edge facing the PCB bottom.
 
 The ESP32 carrier outline is 58 mm x 31.5 mm. Its 15-pin header rows are confirmed at 27.94 mm center-to-center (11 x 2.54 mm standard spacing).
 

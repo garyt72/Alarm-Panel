@@ -15105,7 +15105,7 @@
 			(uuid "a4215b35-1c1f-4241-9424-e130a82125b6")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C31")
 					(unit 1)
@@ -15186,7 +15186,7 @@
 			(uuid "d08f69ab-42cd-45c1-a41b-061ca2fc928d")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D1")
 					(unit 1)
@@ -15265,7 +15265,7 @@
 			(uuid "d3b73028-180b-4a24-a80d-ebc1e150aa1e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R18")
 					(unit 1)
@@ -15344,7 +15344,7 @@
 			(uuid "6bb87680-622b-4c6e-865e-5bf4d6d16aca")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C30")
 					(unit 1)
@@ -15423,7 +15423,7 @@
 			(uuid "a61c2c1e-583a-4391-96aa-f2a48df2d430")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R13")
 					(unit 1)
@@ -15503,7 +15503,7 @@
 			(uuid "bd12a1fe-799c-4bd4-83b9-c71f56662b04")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C10")
 					(unit 1)
@@ -15585,7 +15585,7 @@
 			(uuid "ce5f6c77-7c31-45ed-9723-cb9a1a1f3cb7")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C4")
 					(unit 1)
@@ -15670,7 +15670,7 @@
 			(uuid "0e2b6942-f817-4bbd-afbe-669a219f9969")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J7")
 					(unit 1)
@@ -15746,7 +15746,7 @@
 			)
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "H1")
 					(unit 1)
@@ -15825,7 +15825,7 @@
 			(uuid "82b64c07-35c5-439e-b020-e960adf9c8d8")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R2")
 					(unit 1)
@@ -15905,7 +15905,7 @@
 			(uuid "99f52cdd-f71a-44eb-be97-9cc4374baa89")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C7")
 					(unit 1)
@@ -15984,7 +15984,7 @@
 			(uuid "2714a46d-b60b-4870-9025-2a1603739661")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R11")
 					(unit 1)
@@ -16065,7 +16065,7 @@
 			(uuid "7dab318f-7aad-4707-af30-666d079e8ef6")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "F1")
 					(unit 1)
@@ -16178,7 +16178,7 @@
 			(uuid "fca1d151-9728-4de6-bf9e-246f2c39bc7a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J12")
 					(unit 1)
@@ -16258,7 +16258,7 @@
 			(uuid "7eed5308-82e5-4245-835b-afecbee21d46")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C26")
 					(unit 1)
@@ -16338,7 +16338,7 @@
 			(uuid "a66ad374-6e55-4536-ba86-1642d71c220b")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C9")
 					(unit 1)
@@ -16417,7 +16417,7 @@
 			(uuid "077c3763-3fc2-42f5-adf6-ba89cec11cdb")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C28")
 					(unit 1)
@@ -16617,7 +16617,7 @@
 			(uuid "eee07ba9-965e-48ce-ae08-e778835b4264")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "L1")
 					(unit 1)
@@ -16720,7 +16720,7 @@
 			(uuid "bc4b2f20-3ad8-4c3b-b4ef-056a3b6afd3f")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D2")
 					(unit 1)
@@ -16799,7 +16799,7 @@
 			(uuid "4fb804da-ea5a-44b3-8b96-b7ecf71c9760")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R9")
 					(unit 1)
@@ -16890,7 +16890,7 @@
 			(uuid "fb20fe8c-13b2-48bb-9ad8-48a7af5fa783")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D5")
 					(unit 1)
@@ -16969,7 +16969,7 @@
 			(uuid "83fd1401-2cd6-4584-a648-c43994ffb546")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R20")
 					(unit 1)
@@ -17048,7 +17048,7 @@
 			(uuid "8c7b378d-0ae3-4d02-a6ea-abefc847d023")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R14")
 					(unit 1)
@@ -17247,7 +17247,7 @@
 			(uuid "08d045d6-2f50-47a6-8af5-bda643a9157e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U6")
 					(unit 1)
@@ -17328,7 +17328,7 @@
 			(uuid "4fbb6957-57fb-4281-96ab-11e0d92861a3")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C19")
 					(unit 1)
@@ -17408,7 +17408,7 @@
 			(uuid "897611b3-82fd-47dc-9666-b70596c7176e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C13")
 					(unit 1)
@@ -17484,7 +17484,7 @@
 			)
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "H3")
 					(unit 1)
@@ -17563,7 +17563,7 @@
 			(uuid "ddc11df7-8641-4d43-b632-208705c69bbe")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "TP3")
 					(unit 1)
@@ -17644,7 +17644,7 @@
 			(uuid "4b48d4e2-46ec-4c8d-8c9a-b87806b890db")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R21")
 					(unit 1)
@@ -17723,7 +17723,7 @@
 			(uuid "14dddca6-09eb-42f9-bb42-b988619e1f7a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C29")
 					(unit 1)
@@ -17802,7 +17802,7 @@
 			(uuid "5563f53d-bf0e-4e4f-8579-de2ebbcab6fc")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R15")
 					(unit 1)
@@ -17880,7 +17880,7 @@
 			(uuid "80a4f33e-1edb-48a5-8722-6dc18fc8a4d9")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "#FLG01")
 					(unit 1)
@@ -17959,7 +17959,7 @@
 			(uuid "b169fc40-5d6c-41c1-a546-2b014332bb3e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C14")
 					(unit 1)
@@ -18058,7 +18058,7 @@
 			(uuid "83434f42-591c-4386-be24-c97a695c5c05")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U1")
 					(unit 1)
@@ -18137,7 +18137,7 @@
 			(uuid "8b08e523-6f01-4fea-aa1b-a43f7317e44d")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "TP1")
 					(unit 1)
@@ -18217,7 +18217,7 @@
 			(uuid "991a50ac-355a-4719-a6b8-ffea0654ccc0")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C27")
 					(unit 1)
@@ -18296,7 +18296,7 @@
 			(uuid "b5c3da3a-c03c-4c89-8969-6ac4f88cc9b5")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R8")
 					(unit 1)
@@ -18375,7 +18375,7 @@
 			(uuid "9495f32d-b1ab-4729-9714-c9052d2e2a1e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R1")
 					(unit 1)
@@ -18462,7 +18462,7 @@
 			(uuid "3dddebee-6eaa-4896-a99b-37fa56e54213")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U4")
 					(unit 1)
@@ -18542,7 +18542,7 @@
 			(uuid "23dcd2cb-0db2-499e-a4d6-f856df37e868")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C21")
 					(unit 1)
@@ -18622,7 +18622,7 @@
 			(uuid "c116488c-2835-4336-ab61-5d3e3f568880")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C11")
 					(unit 1)
@@ -18704,7 +18704,7 @@
 			(uuid "a52f8a77-cddc-4ba2-9cc3-c99f312d72fd")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C1")
 					(unit 1)
@@ -18783,7 +18783,7 @@
 			(uuid "dd3c5d9c-97c7-43e3-95ae-65122e7d7ffb")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R7")
 					(unit 1)
@@ -18864,7 +18864,7 @@
 			(uuid "dcd4becd-dfbf-4d7d-9830-3b12ec943b65")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R5")
 					(unit 1)
@@ -18943,7 +18943,7 @@
 			(uuid "8906f8f7-8a76-4fa7-899e-bd5df6f50e20")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R10")
 					(unit 1)
@@ -19025,7 +19025,7 @@
 			(uuid "3d23e70f-8694-4867-a653-6e964383bfb3")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C6")
 					(unit 1)
@@ -19105,7 +19105,7 @@
 			(uuid "92e62f22-0433-4574-bba7-fb638b582dca")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C5")
 					(unit 1)
@@ -19185,7 +19185,7 @@
 			(uuid "1fc7c11c-eae0-4c5e-82d7-50f005154e26")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C22")
 					(unit 1)
@@ -19264,7 +19264,7 @@
 			(uuid "0a8bab6d-0fb2-478e-8896-35c8e11ad19d")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "FB1")
 					(unit 1)
@@ -19343,7 +19343,7 @@
 			(uuid "3faf0b4c-cb11-42a7-a214-10d60267a249")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R6")
 					(unit 1)
@@ -19425,7 +19425,7 @@
 			(uuid "4e526659-8e6c-4fd3-9877-f0e9a6f84bd8")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R3")
 					(unit 1)
@@ -19511,7 +19511,7 @@
 			(uuid "0b9342b5-5ebb-4beb-a2f8-29228c671b45")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "SW2")
 					(unit 1)
@@ -19591,7 +19591,7 @@
 			(uuid "4b178278-0186-45a9-b168-bc5052eb1a67")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C15")
 					(unit 1)
@@ -19670,7 +19670,7 @@
 			(uuid "2e83189f-88b8-4d55-b535-eafcfd8bb8cd")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R23")
 					(unit 1)
@@ -19752,7 +19752,7 @@
 			(uuid "ddbfe04b-a41b-4627-8350-eb62fd6b8dc5")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C2")
 					(unit 1)
@@ -19830,7 +19830,7 @@
 			(uuid "77822285-2457-4458-b523-b78abcb2a79a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "#FLG02")
 					(unit 1)
@@ -19912,7 +19912,7 @@
 			(uuid "28c8fb9d-8bdd-4a8a-b53b-5c0e5f3ab22f")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C3")
 					(unit 1)
@@ -19992,7 +19992,7 @@
 			(uuid "e9ee32fd-3833-43f4-a25f-c5647dcd2b5e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C20")
 					(unit 1)
@@ -20071,7 +20071,7 @@
 			(uuid "fcd95591-bdbc-4790-8120-78682c07d450")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R25")
 					(unit 1)
@@ -20150,7 +20150,7 @@
 			(uuid "17bbea72-c744-4c35-8696-57975e8d0fc5")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R17")
 					(unit 1)
@@ -20230,7 +20230,7 @@
 			(uuid "37383c2d-12d8-44d0-9bf9-d40a957154aa")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C25")
 					(unit 1)
@@ -20310,7 +20310,7 @@
 			(uuid "31b7cc0a-c87a-43ac-b890-bb8ec2daf1b4")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C18")
 					(unit 1)
@@ -20389,7 +20389,7 @@
 			(uuid "56fd2832-10ca-4dde-a28c-9719a087863a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R16")
 					(unit 1)
@@ -20474,7 +20474,7 @@
 			(uuid "a67aa52c-daa1-47c3-af96-2b64359e6395")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J4")
 					(unit 1)
@@ -20653,7 +20653,7 @@
 			(uuid "768a9921-bfc2-4c52-8619-3b94a7a0ae1b")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U3")
 					(unit 1)
@@ -20744,7 +20744,7 @@
 			(uuid "41383ffc-3fac-47e8-b6b6-c06df7326672")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D4")
 					(unit 1)
@@ -20963,7 +20963,7 @@
 			(uuid "b6a6cdb4-7bc3-4447-bb54-c80429ce95e3")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U2")
 					(unit 1)
@@ -21045,7 +21045,7 @@
 			(uuid "915b7b8f-3d39-4266-8a4f-5e93432903c3")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C8")
 					(unit 1)
@@ -21124,7 +21124,7 @@
 			(uuid "be9778fe-32c9-465b-986f-3abb3e92879a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R22")
 					(unit 1)
@@ -21209,7 +21209,7 @@
 			(uuid "58f379fd-3e01-4934-893f-24e64f3bad8d")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J5")
 					(unit 1)
@@ -21295,7 +21295,7 @@
 			(uuid "c7307d0f-4f33-4438-a0d1-05d3c5ef146d")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "SW1")
 					(unit 1)
@@ -21374,7 +21374,7 @@
 			(uuid "bebbcca3-e0c1-4a38-95cd-bfbaeab44b03")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C17")
 					(unit 1)
@@ -21454,7 +21454,7 @@
 			(uuid "c2091528-73ac-4a8a-93b5-405c099ac94b")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C16")
 					(unit 1)
@@ -21533,7 +21533,7 @@
 			(uuid "dbc73184-d215-4ca9-9fc2-bfde53c32924")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "TP2")
 					(unit 1)
@@ -21618,7 +21618,7 @@
 			(uuid "54f7e648-3e74-4e0d-b78d-700e1f97e5b7")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J6")
 					(unit 1)
@@ -21698,7 +21698,7 @@
 			(uuid "7a7033a8-3bbb-41f6-85e3-a3438b3031b9")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C24")
 					(unit 1)
@@ -21789,7 +21789,7 @@
 			(uuid "709d7605-ce5b-4313-af4f-8deec1aed0f0")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D3")
 					(unit 1)
@@ -21874,7 +21874,7 @@
 			(uuid "211eeb47-9b8a-49a5-847b-355b765bda8e")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J8")
 					(unit 1)
@@ -21953,7 +21953,7 @@
 			(uuid "ab506586-989d-46dd-b276-96f72d5dd362")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R12")
 					(unit 1)
@@ -22032,7 +22032,7 @@
 			(uuid "8dcb3e7e-1d7c-422b-834c-445863f98c7a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R27")
 					(unit 1)
@@ -22108,7 +22108,7 @@
 			)
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "H4")
 					(unit 1)
@@ -22187,7 +22187,7 @@
 			(uuid "1fc1e5f0-cfb2-45b4-860f-e1dfff4b00ab")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "TP4")
 					(unit 1)
@@ -22396,7 +22396,7 @@
 			(uuid "98264f95-9b1f-4462-a424-a8b5189ba3e3")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J2")
 					(unit 1)
@@ -22475,7 +22475,7 @@
 			(uuid "e43c7a0e-d252-4faf-b5c6-242fe8ec573a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R26")
 					(unit 1)
@@ -22551,7 +22551,7 @@
 			)
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "H2")
 					(unit 1)
@@ -22636,7 +22636,7 @@
 			(uuid "4a955279-386b-4548-a09e-7bb98f1de03b")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J9")
 					(unit 1)
@@ -22716,7 +22716,7 @@
 			(uuid "4b53caf8-2d6d-4a7e-b022-731b195003d5")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "C23")
 					(unit 1)
@@ -22797,7 +22797,7 @@
 			(uuid "9484d452-479f-464b-9302-3940611d5312")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R4")
 					(unit 1)
@@ -22882,7 +22882,7 @@
 			(uuid "e71c5741-65c8-4656-b79c-4d3d6822e96b")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J10")
 					(unit 1)
@@ -22964,7 +22964,7 @@
 			(uuid "e554d22f-88c4-46d0-89a9-ed055f15d8ed")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J3")
 					(unit 1)
@@ -23046,7 +23046,7 @@
 			(uuid "2be569fc-48f7-43f5-b609-9ff0affff1bc")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J11")
 					(unit 1)
@@ -23125,7 +23125,7 @@
 			(uuid "0f5d3dc8-c7f6-463a-94ea-e9563831fe5a")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R19")
 					(unit 1)
@@ -23207,7 +23207,7 @@
 			(uuid "60b6187b-a534-4e3e-8eae-ee6940ee2b72")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "J1")
 					(unit 1)
@@ -23291,7 +23291,7 @@
 			(uuid "80456b7d-a3a7-448c-84e9-4b863f1bfe49")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "Q1")
 					(unit 1)
@@ -23457,7 +23457,7 @@
 			(uuid "caca3cdd-a381-4c49-b032-74a4bf8bbac6")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "Y1")
 					(unit 1)
@@ -23548,7 +23548,7 @@
 			(uuid "a9a233b3-3dfb-4a8a-99e8-c5d3e4a9caba")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "D6")
 					(unit 1)
@@ -23627,7 +23627,7 @@
 			(uuid "8196fff5-d9e3-4324-a066-30e04f9a73d1")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "R24")
 					(unit 1)
@@ -23715,7 +23715,7 @@
 			(uuid "6eaf3b4b-1850-4a52-91c7-6f1a1520111f")
 		)
 		(instances
-			(project "Alarm Panel"
+			(project "Alarm Panel V2"
 				(path "/c8878176-fb33-436f-a5d8-7651f1a10829"
 					(reference "U5")
 					(unit 1)

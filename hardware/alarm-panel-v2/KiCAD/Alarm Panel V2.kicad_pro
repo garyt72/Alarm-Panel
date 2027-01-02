@@ -518,7 +518,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Alarm Panel.kicad_pro",
+    "filename": "Alarm Panel V2.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -879,8 +879,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Alarm Panel.kicad_sch",
-        "name": "Alarm Panel",
+        "filename": "Alarm Panel V2.kicad_sch",
+        "name": "Alarm Panel V2",
         "uuid": "c8878176-fb33-436f-a5d8-7651f1a10829"
       }
     ],
@@ -890,7 +890,7 @@
   "sheets": [
     [
       "c8878176-fb33-436f-a5d8-7651f1a10829",
-      "Alarm Panel"
+      "Alarm Panel V2"
     ]
   ],
   "text_variables": {},

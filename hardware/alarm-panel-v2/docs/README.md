@@ -3,13 +3,13 @@
 ## Revision boundaries
 
 - `hardware/alarm-panel-v1/KiCAD/` is the preserved THT/development-board prototype.
-- `hardware/alarm-panel-v2/KiCAD/` is a separate work area seeded from the committed prototype baseline. Its schematic, PCB, and project settings are copied prototype files; its library tables were adjusted for project-local dependencies. It is not a redesigned, reviewed, or manufacturable v2.
+- `hardware/alarm-panel-v2/KiCAD/` is a separate work area seeded from the committed prototype baseline. Its schematic and PCB have since been edited for V2, and its library tables use project-local dependencies. The design is a work in progress, not a reviewed or validated manufacturing design.
 - `hardware/alarm-panel-v2/enclosure/` is currently copied from V1 as a placeholder only. It has not been checked against a V2 board or mechanical requirements.
 - `v1.0-prototype` identifies the exact committed prototype baseline. Continue development on `hardware/v2-smt`; do not rewrite history or retag an existing release.
 
 ## Proposed architecture and current status
 
-The project direction is a major redesign from the THT/development-board prototype to an integrated mixed SMT/THT PCB using individual ICs and appropriate modules rather than development boards. This is a proposal, not a completed migration or approved circuit. The current V2 KiCad project remains a copied V1 seed.
+The project direction is a major redesign from the THT/development-board prototype to an integrated mixed SMT/THT PCB using individual ICs and appropriate modules rather than development boards. This is a proposal, not a completed migration or approved circuit. The current V2 KiCad project has progressed beyond its copied V1 seed.
 
 The repository supports an ESP32 alarm panel and documents a W5500 Ethernet module and existing power/siren interfaces for V1. It does not yet establish V2 component choices, whether or how those interfaces carry forward, power topology, electrical limits, exact pinout, BOM, or board/firmware compatibility. Those remain open until selected parts, datasheets, a reviewed schematic/PCB, and verification evidence support them. Do not treat inherited V1 settings or constraints as V2 requirements.
 

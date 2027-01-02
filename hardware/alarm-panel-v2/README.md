@@ -1,6 +1,6 @@
 # Alarm Panel Hardware V2 Work Area
 
-The `KiCAD/` directory is a separate KiCad work area for the hardware-v2 redesign. Its project files are unmodified copies of the committed prototype at `v1.0-prototype` / commit `7b9e85e`. They are a migration seed only: the copied THT footprints, development-board/module footprints, schematic, and PCB are not a v2 design or an approved circuit.
+The `KiCAD/` directory is a separate KiCad work area for the hardware-v2 redesign, originally seeded from the committed prototype at `v1.0-prototype` / commit `7b9e85e`. The schematic and PCB have since been edited for V2. They remain work in progress, not an approved circuit or validated manufacturing design. Open `KiCAD/Alarm Panel V2.kicad_pro` to load the project.
 
 The original prototype remains in `hardware/alarm-panel-v1/KiCAD/`; it has not been edited. Prototype Gerbers are under that project, and its enclosure is in `hardware/alarm-panel-v1/enclosure/`. `enclosure/` in this directory is a copied V1 placeholder, not a V2 design or validated manufacturing output.
 
